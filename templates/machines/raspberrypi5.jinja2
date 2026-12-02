@@ -17,9 +17,7 @@
 {%- endif %}
 {%- set boot_method = "minimal" %}
 
-{%- block main %}
-{{ super() }}
-context:
-  console_device: ttyAMA10
-  extra_kernel_args: " coherent_pool=1M rw fstab=no systemd.mask=systemd-network-generator.service"
-{% endblock %}
+{%- block context_args %}
+    console_device: ttyAMA10
+    extra_kernel_args: " coherent_pool=1M rw fstab=no systemd.mask=systemd-network-generator.service"
+{%- endblock %}

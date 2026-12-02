@@ -2,9 +2,13 @@
 {%- if rootfs_type == 'nbd' %}
 {%- block main %}
 {{ super () }}
-# context allows specific values to be overridden or included
+# context allows specific values to be overridden or included; a machine
+# overrides the block "context_args" and must not write a second "context:"
+# (the second key would silently replace the first, YAML keeps the last one)
 context:
+{%- block context_args %}
     extra_kernel_args: systemd.mask=systemd-network-generator.service
+{%- endblock %}
 {%- endblock %}
 {%- block deploy %}
 {{ super() }}
