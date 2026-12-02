@@ -16,9 +16,7 @@
     {%- set rfs_image = rfs_image|default("agl-ivi-demo-qt-" + yocto_machine + ".ext4.xz") %}
 {%- endif %}
 
-{%- block main %}
-{{ super() }}
-context:
-  console_device: ttyS0
-  extra_kernel_args: " coherent_pool=1M 8250.nr_uarts=1 rw fstab=no systemd.mask=systemd-network-generator.service"
-{% endblock %}
+{%- block context_args %}
+    console_device: ttyS0
+    extra_kernel_args: " coherent_pool=1M 8250.nr_uarts=1 rw fstab=no systemd.mask=systemd-network-generator.service"
+{%- endblock %}
